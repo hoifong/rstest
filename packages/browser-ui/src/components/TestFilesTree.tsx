@@ -174,6 +174,7 @@ export const TestFilesTree: React.FC<TestFilesTreeProps> = ({
               <TestSuiteTitle
                 icon={suiteMeta.icon}
                 iconColor={suiteMeta.color}
+                status={suiteStatus}
                 name={child.name}
                 onRerun={
                   connected
@@ -198,6 +199,7 @@ export const TestFilesTree: React.FC<TestFilesTreeProps> = ({
               <TestCaseTitle
                 icon={caseMeta.icon}
                 iconColor={caseMeta.color}
+                status={testCase.status}
                 label={testCase.name}
                 onRerun={
                   connected
@@ -250,6 +252,7 @@ export const TestFilesTree: React.FC<TestFilesTreeProps> = ({
           <TestFileTitle
             icon={meta.icon}
             iconColor={meta.color}
+            status={status}
             relativePath={relativePath}
             onOpen={() => openInEditor(filePath)}
             onRerun={

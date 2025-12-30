@@ -205,11 +205,13 @@ const BrowserRunner: React.FC<{
     [rpc, connected],
   );
 
-  const handleRerun = useCallback(() => {
-    if (active && rpc && connected) {
-      void rpc.rerunTest(active);
+  const handleRerunAll = useCallback(() => {
+    if (rpc && connected) {
+      for (const file of testFiles) {
+        void rpc.rerunTest(file.testPath);
+      }
     }
-  }, [active, rpc, connected]);
+  }, [testFiles, rpc, connected]);
 
   // Handle messages from test runner iframes
   useEffect(() => {
@@ -396,7 +398,7 @@ const BrowserRunner: React.FC<{
               onThemeToggle={(checked: boolean) =>
                 setTheme(checked ? 'dark' : 'light')
               }
-              onRerun={connected ? handleRerun : undefined}
+              onRerun={connected ? handleRerunAll : undefined}
               isConnected={connected}
               token={token}
               progressPercent={progressPercent}

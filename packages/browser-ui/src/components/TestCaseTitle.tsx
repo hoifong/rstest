@@ -1,26 +1,38 @@
 import { Button, Tooltip } from 'antd';
 import { RotateCw } from 'lucide-react';
 import React from 'react';
+import type { CaseStatus } from '../utils/constants';
 
 type TestCaseTitleProps = {
   icon: React.ReactNode;
   iconColor: string;
+  status: CaseStatus;
   label: string;
   onRerun?: () => void;
   buttonTextColor: string;
 };
 
+/** Statuses that trigger a flash animation on icon change */
+const FLASH_STATUSES: CaseStatus[] = ['pass', 'fail', 'skip'];
+
 export const TestCaseTitle: React.FC<TestCaseTitleProps> = ({
   icon,
   iconColor,
+  status,
   label,
   onRerun,
   buttonTextColor,
 }) => {
+  const shouldFlash = FLASH_STATUSES.includes(status);
+
   return (
     <div className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2">
       {icon && (
-        <span className="flex shrink-0" style={{ color: iconColor }}>
+        <span
+          key={shouldFlash ? status : undefined}
+          className={`flex shrink-0 transition-colors duration-300 ${shouldFlash ? 'status-icon-flash' : ''}`}
+          style={{ color: iconColor }}
+        >
           {icon}
         </span>
       )}

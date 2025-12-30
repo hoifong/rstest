@@ -1,6 +1,6 @@
 import { Button, Progress, Tooltip } from 'antd';
 import type { GlobalToken } from 'antd/es/theme/interface';
-import { Moon, RefreshCw, Sun } from 'lucide-react';
+import { Moon, RotateCw, Sun } from 'lucide-react';
 import React from 'react';
 import Logo from '../rstest-logo.svg?react';
 
@@ -46,14 +46,14 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
             onClick={() => onThemeToggle(!isDark)}
           />
         </Tooltip>
-        <Tooltip title="Re-run active file" mouseLeaveDelay={0}>
+        <Tooltip title="Re-run all files" mouseLeaveDelay={0}>
           <Button
             type="text"
             size="small"
-            shape="circle"
             onClick={onRerun}
             disabled={!isConnected}
-            icon={<RefreshCw size={14} />}
+            icon={<RotateCw size={14} />}
+            className="inline-flex! h-5! w-5! items-center justify-center p-0!"
           />
         </Tooltip>
       </div>
